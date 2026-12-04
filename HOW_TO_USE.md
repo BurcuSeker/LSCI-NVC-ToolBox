@@ -4,8 +4,8 @@ This guide describes the original script sequence. It is conditional on obtainin
 
 ## Preparation
 
-1. Download example binary recordings from [OSF](https://doi.org/10.17605/OSF.IO/SYZGA) and arrange them as in [data/README.md](data/README.md).
-2. Open MATLAB and set Current Folder to `LSCI-Neurovascular-Reactivity`.
+1. Download example binary recordings from [Zenodo](https://doi.org/10.5281/zenodo.24832185) and arrange them as in [data/README.md](data/README.md).
+2. Open MATLAB and set Current Folder to `LSCI-NVC-ToolBox`.
 3. Add the original external tools and helper functions to the MATLAB path. Verify the dependencies before analysis.
 4. Run each step interactively in order, inspecting outputs before proceeding. Use a copy of the input data.
 

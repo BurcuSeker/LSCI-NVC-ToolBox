@@ -48,7 +48,7 @@ The final 6 × 6 grid is distinct from the 4 × 4 grid used for response detecti
 | [Plot ROI distributions](processed_demo/plot_roi_distributions.m) | Standalone MATLAB demonstration from CSV (Statistics Toolbox for boxplot) |
 | [Inspect response maps](processed_demo/inspect_maps.m) | Standalone MATLAB map visualization |
 | [Original example outputs](example_outputs/) | Supplied montages and grid; also the new relabeled distribution plot |
-| [Raw-data resource](data/README.md) | OSF link and limitations |
+| [Raw-data resource](data/README.md) | Four raw .dat recordings for testing the MATLAB workflow |
 
 ## Citation and attribution
 
