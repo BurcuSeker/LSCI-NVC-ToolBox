@@ -21,7 +21,7 @@ This repository brings together two MATLAB-based analysis workflows associated w
 
 | Workflow | Start here | Required software and dependencies | Current readiness |
 | --- | --- | --- | --- |
-| LSCI | [Run guide](LSCI/HOW_TO_USE.md) | [Dependencies](LSCI/DEPENDENCIES.md) | Requires the external Perimed MATLAB package and additional helper functions not yet distributed here |
+| LSCI | [Run guide](LSCI/HOW_TO_USE.md) | [Dependencies](LSCI/DEPENDENCIES.md) | Seven main scripts and 19 supporting functions included; requires Perimed MATLAB package and external visualization libraries |
 | Two-photon | [Run guide](TwoPhoton/HOW_TO_USE.md) | [Dependencies](TwoPhoton/DEPENDENCIES.md) | Main measurement code and core helpers included; runtime validation pending |
 
 The raw demonstration recordings are hosted separately on Zenodo. The four LSCI recordings were acquired independently of the published aging study. The two-photon recordings are supplied for familiarization with the analysis workflow; their relationship to the published cohort has not been established here. Neither demonstration dataset is presented as a means of reproducing the complete quantitative results of the paper.

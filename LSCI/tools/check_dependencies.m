@@ -14,5 +14,5 @@ for k=1:numel(required)
         fprintf('FOUND: %s -> %s\n',required{k},loc);
     end
 end
-fprintf('%d of %d external functions missing.\n',numel(missing),numel(required));
+fprintf('%d of %d required functions missing.\n',numel(missing),numel(required));
 % Presence alone does not establish compatibility or correctness.

@@ -4,7 +4,7 @@
 
 **Helper:** [`analize_detect_perfusion.m`](../utils/analize_detect_perfusion.m), called during interactive ROI definition.
 
-The helper crops the selected temporal ROI, removes slow trends using the external filter, averages the four central perfusion traces, smooths the signal over five samples, applies Otsu thresholding (`multithresh`) and locates contiguous above-threshold segments. It rejects short candidate responses (minimum 25 seconds), candidates too close to the recording start and candidates not exceeding a preceding comparison interval. It then defines a paired baseline relative to the detected response onset.
+The helper crops the selected temporal ROI, removes slow trends using the included original filter, averages the four central perfusion traces, smooths the signal over five samples, applies Otsu thresholding (`multithresh`) and locates contiguous above-threshold segments. It rejects short candidate responses (minimum 25 seconds), candidates too close to the recording start and candidates not exceeding a preceding comparison interval. It then defines a paired baseline relative to the detected response onset.
 
 | Parameter | Historical setting |
 | --- | --- |
@@ -15,7 +15,7 @@ The helper crops the selected temporal ROI, removes slow trends using the extern
 | Quantification window (applied in step 05 script) | +10 to +30 s |
 | Initial comparison interval | 160 to 40 frames before candidate onset |
 
-The code uses perfusion-response onset, not a recorded hardware trigger. The filter implementation is missing; the publication reports a 0.004-Hz cutoff, but it is not recoverable from the deposited helper alone. Fixed frame offsets (170, 160, 40) also need revision and validation before changing `fps`.
+The code uses perfusion-response onset, not a recorded hardware trigger. The included [`remove_trend_using_filter.m`](../utils/remove_trend_using_filter.m) and [`filter_signal.m`](../utils/filter_signal.m) implement a 0.004-Hz cutoff by default, using a second-order Chebyshev Type I high-pass filter (0.5 dB ripple) with forward-backward `filtfilt` filtering. The current workflow has not been tested end to end. Fixed frame offsets (170, 160, 40) also need revision and validation before changing `fps`.
 
 ![Detected responses across 28 recordings](../example_outputs/epoch_detection/overview_average_signal.webp)
 

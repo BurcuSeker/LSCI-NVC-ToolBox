@@ -8,7 +8,7 @@ Download and extract the [repository ZIP](https://github.com/BurcuSeker/NVC-Anal
 
 ## 2. Obtain the external Perimed MATLAB package
 
-Contact [Perimed](https://www.perimed-instruments.com/) for the original MATLAB example package for PeriCam PSI PIMSoft binary recordings. It is not redistributed here. Create a local `LSCI/perimed/` folder and copy the authorized vendor files into it. At minimum, the workflow requires `PIMSoftBinary.m`, `calcPerfusion.m` and `blockAverageDownscale.m`. The other academic and external dependencies are listed in [DEPENDENCIES.md](DEPENDENCIES.md).
+Contact [Perimed](https://www.perimed-instruments.com/) for the original MATLAB example package for PeriCam PSI PIMSoft binary recordings. It is not redistributed here. Create a local `LSCI/perimed/` folder and copy the authorized vendor files into it. At minimum, the workflow requires `PIMSoftBinary.m`, `calcPerfusion.m` and `blockAverageDownscale.m`. The original academic helpers are included in `utils/`. Obtain the external visualization libraries listed in [DEPENDENCIES.md](DEPENDENCIES.md) separately.
 
 ## 3. Start MATLAB in the LSCI folder
 
@@ -41,7 +41,7 @@ fnameSubjects = fullfile(dirData,'subjects.xlsx');
 fps = 4.4;  % change to the actual acquisition rate
 ```
 
-Run scripts interactively, in the order documented in the tutorial. For example, from the root, `eval(fileread(fullfile(baseDir,'scripts','02_find_datasets.m')));` (only after the required original `glob` function is installed). Check input and output at every stage; do not batch-run unattended. Confirm the Current Folder before resetting paths.
+Run scripts interactively, in the order documented in the tutorial. For example, from `LSCI/`, `eval(fileread(fullfile(baseDir,'scripts','02_find_datasets.m')));` (the original `glob` helper is now included). Check input and output at every stage; do not batch-run unattended. Confirm the Current Folder before resetting paths.
 
 ## No raw recordings available?
 

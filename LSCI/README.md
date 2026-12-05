@@ -8,7 +8,7 @@ A tutorial-oriented MATLAB workflow for processing PeriCam PSI recordings acquir
 
 *Archived study output: rows show 6–8-week, 1-year and 2-year groups; rightmost column shows group means. The display is a processed image, not raw perfusion data. Color scale: 0–15%.*
 
-> **Compatibility and scope:** This workflow covers whisker stimulation. The seven original main scripts and seven supporting functions are preserved unchanged. Additional dependencies are required and the current repository configuration has not been tested end to end in MATLAB. Read [software requirements and known limitations](DEPENDENCIES.md) before quantitative use. Manual CO₂ analysis is not included; see the [two-photon toolbox](../TwoPhoton/README.md) for vessel diameter analysis.
+> **Compatibility and scope:** This workflow covers whisker stimulation. The seven original main scripts and 19 supporting functions are preserved unchanged, including 12 recovered original helpers shared with the developer's permission. Additional dependencies are required and the current repository configuration has not been tested end to end in MATLAB. Read [software requirements and known limitations](DEPENDENCIES.md) before quantitative use. Manual CO₂ analysis is not included; see the [two-photon toolbox](../TwoPhoton/README.md) for vessel diameter analysis.
 
 ## Analysis at a glance
 
@@ -59,7 +59,7 @@ Create a local `perimed/` folder inside `LSCI/` and place the authorized vendor 
 ## Repository structure
 
 - `scripts/` – original numbered MATLAB entry points
-- `utils/` – original supporting MATLAB functions
+- `utils/` – 19 original supporting MATLAB functions (including filtering, epoch handling and group-map visualization)
 - `perimed/` – local, user-supplied vendor MATLAB package (not distributed)
 - `tutorial/` – illustrated explanations, inputs, settings, outputs and QC
 - `example_outputs/` – original processing screenshots and age-study intermediate outputs
@@ -83,4 +83,4 @@ The four recordings are provided solely for demonstration and familiarization wi
 
 Seker, F. B., Fan, Z., Gesierich, B., Gaubert, M., Sienel, R. I. & Plesnila, N. Neurovascular reactivity in the aging mouse brain assessed by laser speckle contrast imaging and 2-photon microscopy: quantification by an investigator-independent analysis tool. *Front. Neurol.* **12**, 745770 (2021). [DOI: 10.3389/fneur.2021.745770](https://doi.org/10.3389/fneur.2021.745770).
 
-The original MATLAB analysis tool was developed by Dr. Benno Gesierich. The source snapshot is [commit 003fe62c5f94714148dcc835b4e02f5f8154c71a](https://github.com/BurcuSeker/LSCI-NVC-ToolBox/tree/003fe62c5f94714148dcc835b4e02f5f8154c71a). No executable changes were made to these fourteen files. See [source and image provenance](PROVENANCE.md). The scope of the existing license and remaining collaborator and image redistribution permissions require confirmation; no additional license is assigned by this documentation.
+The original MATLAB analysis tool was developed by Dr. Benno Gesierich. The source snapshot is [commit 003fe62c5f94714148dcc835b4e02f5f8154c71a](https://github.com/BurcuSeker/LSCI-NVC-ToolBox/tree/003fe62c5f94714148dcc835b4e02f5f8154c71a). No executable changes were made to these fourteen files or the 12 subsequently recovered helpers. The maintainer confirms the original developer's permission to share the recovered functions. See [source and image provenance](PROVENANCE.md). The scope of the existing license and remaining collaborator and image redistribution permissions require confirmation; no additional license is assigned by this documentation.
