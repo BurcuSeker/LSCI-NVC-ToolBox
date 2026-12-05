@@ -7,7 +7,7 @@
 ## Original developer and software
 
 - Malo Gaubert (2020–2021), original `VesselDiameter` implementation and internal user manual, ISD, LMU University Hospital Munich. The published author contribution credits him with writing the 2-PM vessel analysis script.
-- Maysam Shahedi. `imshow3D` (2013; supplied header lists revision 1.6.1, 2018, modified for VesselDiameter 2020). https://www.mathworks.com/matlabcentral/fileexchange/41334-imshow3d
+- Maysam Shahedi. `imshow3D` (2013; supplied header lists revision 1.6.1, 2018, modified for VesselDiameter 2020). https://www.mathworks.com/matlabcentral/fileexchange/41334-imshow3d — [2018 upstream license notice](imshow3D/LICENSE.txt) retained.
 - Chao-Yuan Yeh (Joe Yeh). `lsmread`, v1.7 (2016). https://github.com/joe-of-all-trades/lsmread — supplied MIT license preserved. Header also acknowledges Peter Li's LSM File Toolbox and Francois Nedelec's tiffrd.
 - `bresenham.m`: supplied companion notice credits Aaron Wetzler (2010); confirm correspondence with the exact upstream file before release.
 - elastix and MATLAB wrapper: optional external dependency; exact wrapper version and original parameter-file source require confirmation.

@@ -5,7 +5,7 @@
 | MATLAB R2020a | Reported study version; desktop GUI | Not installed/tested here |
 | Image Processing Toolbox | `imbinarize`, `imclose`, `imopen`, `strel`, `imshow` | Required |
 | `lsmread/lsmread.m` | Zeiss LSM input | Supplied, original MIT notice retained |
-| `imshow3D/imshow3D.m` | Historical modified GUI and diameter/peak analysis | Supplied, original upstream license not provided; confirm redistribution |
+| `imshow3D/imshow3D.m` | Historical modified GUI and diameter/peak analysis | Supplied; [2018 upstream BSD-style notice](imshow3D/LICENSE.txt) retained; maintainer confirms developer permission to share |
 | `bresenham/bresenham.m` | Discrete line coordinates | Supplied, Aaron Wetzler notice retained; confirm matching upstream implementation |
 | elastix + MATLAB wrapper | Optional frame registration | Not supplied; exact wrapper revision unknown |
 | yamlmatlab | Added by historical registration routine | Not supplied; only needed if required by wrapper |
