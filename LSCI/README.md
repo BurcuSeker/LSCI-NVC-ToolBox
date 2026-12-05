@@ -26,12 +26,29 @@ A tutorial-oriented MATLAB workflow for processing PeriCam PSI recordings acquir
 
 ## How to use this repository
 
-Open the root folder in MATLAB. Follow [HOW_TO_USE.md](HOW_TO_USE.md) and each chapter in order, reviewing intermediate outputs. The raw pipeline needs binary `.dat` recordings exported from PIMSoft and the external reader and processing dependencies. The `data/` folder is intentionally empty of actual DAT files. Use copies of recordings, not your original archive. To see the final example without DAT files, open [the aging study results](results/aging_study/README.md).
+Set the MATLAB Current Folder to the `LSCI/` directory. Follow [HOW_TO_USE.md](HOW_TO_USE.md) and each chapter in order, reviewing intermediate outputs. The raw pipeline needs binary `.dat` recordings exported from PIMSoft and the external reader and processing dependencies. The `data/` folder is intentionally empty of actual DAT files. Use copies of recordings, not your original archive. To see the final example without DAT files, open [the aging study results](results/aging_study/README.md).
+
+## Required Perimed MATLAB package
+
+The original LSCI analysis was developed using Perimed's MATLAB example functions for importing PIMSoft binary recordings, visualizing the recorded images and calculating perfusion from intensity and variance data. These vendor-supplied functions are separate from the academic analysis scripts.
+
+The required files are:
+
+- `PIMSoftBinary.m` — binary recording reader.
+- `calcPerfusion.m` — perfusion calculation.
+- `blockAverageDownscale.m` — spatial averaging of intensity and variance.
+
+The original package also includes `calcContrast.m`, `PIMbinPSI.m` and `PIMbinPSI.fig` for contrast calculation and interactive visualization.
+
+The files carry a Perimed 2010 copyright notice and are not redistributed here. Contact [Perimed](https://www.perimed-instruments.com/) to request the original MATLAB example package for PeriCam PSI / PIMSoft PSI binary file format version 1 and its technical note, *PIMSoft PSI binary file format*. Package availability and redistribution terms have not been confirmed.
+
+Create a local `perimed/` folder inside `LSCI/` and place the authorized vendor files there. The original setup script adds subfolders to the MATLAB path. This folder is excluded from Git tracking. See [DEPENDENCIES.md](DEPENDENCIES.md) for additional requirements.
 
 ## Repository structure
 
 - `scripts/` – original numbered MATLAB entry points
 - `utils/` – original supporting MATLAB functions
+- `perimed/` – local, user-supplied vendor MATLAB package (not distributed)
 - `tutorial/` – illustrated explanations, inputs, settings, outputs and QC
 - `example_outputs/` – original processing screenshots and age-study intermediate outputs
 - `results/aging_study/` – original archived final-cohort heat map and link to the published study
