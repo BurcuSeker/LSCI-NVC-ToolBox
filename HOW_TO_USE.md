@@ -29,4 +29,4 @@ Run scripts interactively, in the order documented in the tutorial. For example,
 
 ## No raw recordings available?
 
-Run the new downstream descriptive example in `results/aging_study/plot_aging_results.m`. It reads only the two small recovered Prism CSV files and makes individual-point/mean ± SEM plots. This does not execute or validate raw LSCI processing.
+Download the raw demonstration recordings from [Zenodo](https://doi.org/10.5281/zenodo.24832185) and organize working copies in group-specific subfolders under `data/`. The demonstration recordings are not the complete raw dataset of the aging study. Alternatively, view the [archived aging-study heat maps](results/aging_study/README.md) and [published Figure 1](https://doi.org/10.3389/fneur.2021.745770) without running MATLAB. Viewing these outputs does not validate or reproduce the raw-data workflow. The availability of the Zenodo downloads has not been independently verified.

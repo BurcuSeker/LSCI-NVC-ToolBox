@@ -8,7 +8,7 @@ A tutorial-oriented MATLAB workflow for processing PeriCam PSI recordings acquir
 
 *Archived study output: rows show 6–8-week, 1-year and 2-year groups; rightmost column shows group means. The display is a processed image, not raw perfusion data. Color scale: 0–15%.*
 
-> **Local review draft.** All seven main scripts and seven MATLAB helpers are byte-identical to the existing repository snapshot. The raw-recording workflow still requires external functions and has not been run end to end. Review [dependencies and known limitations](DEPENDENCIES.md) before analysis or redistribution. The numerical plotting example is independent of the raw reader. This version covers whisker stimulation only; manual CO₂ analysis and two-photon microscopy are outside its scope.
+> **Local review draft.** All seven main scripts and seven MATLAB helpers are byte-identical to the existing repository snapshot. The raw-recording workflow still requires external functions and has not been run end to end. Review [dependencies and known limitations](DEPENDENCIES.md) before analysis or redistribution. This version covers whisker stimulation only; manual CO₂ analysis and two-photon microscopy are outside its scope.
 
 ## Start here
 
@@ -22,7 +22,7 @@ A tutorial-oriented MATLAB workflow for processing PeriCam PSI recordings acquir
 | [06 · Realignment and epoch averaging](tutorial/06_realignment_and_averaging.md) | [05_average_epochs.m](scripts/05_average_epochs.m) |
 | [07 · Blinded quality control and unblinding](tutorial/07_quality_control.md) | [06_unblind_QC.m](scripts/06_unblind_QC.m) |
 | [08 · Spatial response quantification and heat maps](tutorial/08_spatial_quantification.md) | [07_summarize_results.m](scripts/07_summarize_results.m) |
-| [09 · Application: neurovascular coupling in aging](tutorial/09_aging_study.md) | [plot_aging_results.m](results/aging_study/plot_aging_results.m) (new descriptive example) |
+| [09 · Application: neurovascular coupling in aging](tutorial/09_aging_study.md) | Archived heat maps and [published Figure 1](https://doi.org/10.3389/fneur.2021.745770) |
 
 ## How to use this repository
 
@@ -34,7 +34,7 @@ Open the root folder in MATLAB. Follow [HOW_TO_USE.md](HOW_TO_USE.md) and each c
 - `utils/` – original supporting MATLAB functions
 - `tutorial/` – illustrated explanations, inputs, settings, outputs and QC
 - `example_outputs/` – original processing screenshots and age-study intermediate outputs
-- `results/aging_study/` – final map, reference figure, exact recovered point values and descriptive plotting script
+- `results/aging_study/` – original archived final-cohort heat map and link to the published study
 - `data/` – local input folder for user recordings (not a deposited raw dataset)
 - `tools/` – dependency checker and source hash verifier
 

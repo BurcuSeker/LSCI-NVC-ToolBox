@@ -1,9 +1,9 @@
-# Final application example: aging study, Figure 1
+# Final application example: neurovascular coupling during aging
 
-The map `whisker_heatmaps_final.webp` is the supplied `subject_and_grand_means_smooth3_clim-0-15.webp`, showing 9/6/10 animals, consistent with the final reference figure. `Figure_1_reference.pdf` is the user's supplied figure PDF, retained unchanged. These images are archival visual outputs, not regenerated from DAT files in this repository build.
+The archived MATLAB output below illustrates the spatial distribution of relative CBF responses during whisker stimulation in the final aging-study cohort (6–8 weeks, 1 year and 2 years; n = 9, 6 and 10, respectively). Individual animal maps and group means (rightmost column) are displayed on a 0–15% color scale.
 
-The two CSVs contain the actual point values from the user's GraphPad Prism `Aging_laser_speckle_last_version.pzfx`: Table13 (`w/o bad windows_whisker`) and Table68 (`slope of whisker`). For Table13, values were checked against all four supplied Prism versions. Each table contains 9, 6 and 10 points per age group. The first table is maximum relative CBF change in percent; the second is slope in arbitrary units. The `point_index_within_group` denotes row order within the original table, not a verified common animal identifier. Do not join the two files by point index without the original subject mapping.
+![Original archived aging-study heat maps](whisker_heatmaps_final.webp)
 
-PNG and SVG charts were newly generated from the extracted values (mean ± SEM, no inferential testing). The MATLAB script `plot_aging_results.m` creates comparable descriptive plots independently of the raw pipeline; it is a new example, not original analysis code, and has not been executed in MATLAB here. Significance annotations and exact reproduction of the paper's statistical procedure remain outside this illustrative example.
+Source: `subject_and_grand_means_smooth3_clim-0-15.webp`, retained as an archival visual output. This montage was not regenerated from raw DAT recordings for this tutorial.
 
-All original GraphPad workbooks, CO₂ Excel data, two-photon data and earlier draft figures remain in the private working archive rather than this tutorial repository.
+For the original quantitative plots, statistical analyses and conclusions, refer directly to Figure 1 in [Seker et al. (2021), Frontiers in Neurology, 12, 745770](https://doi.org/10.3389/fneur.2021.745770). No newly generated numerical plots, extracted point tables or statistical analyses are supplied in the current tutorial. The archived montage is illustrative and does not establish independent numerical reproduction of the published study.
