@@ -47,7 +47,7 @@ Four original laser speckle contrast imaging (LSCI) recordings in PIMSoft binary
 
 After downloading, place the recordings in the `data/` directory, organized into group-specific subfolders, and follow the [step-by-step MATLAB workflow](HOW_TO_USE.md).
 
-These recordings constitute a demonstration dataset and are not the complete raw dataset underlying the published aging study.
+The four recordings are provided solely for demonstration and familiarization with the MATLAB analysis workflow. They were acquired independently of the published aging study and do not correspond to the data presented in the publication.
 
 
 ## Citation and attribution
