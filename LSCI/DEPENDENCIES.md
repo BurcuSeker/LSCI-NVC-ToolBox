@@ -2,6 +2,12 @@
 
 The fourteen preserved MATLAB files are byte-identical to the GitHub snapshot. They are a historical implementation, not a complete installation. Missing scientific functions must be recovered and verified rather than replaced speculatively.
 
+## Perimed vendor dependency (not distributed)
+
+Request the original Perimed MATLAB example package (Version 1.0, © Perimed 2010) for PeriCam PSI PIMSoft binary recordings from [Perimed](https://www.perimed-instruments.com/). Ask also for the accompanying technical note, *PIMSoft PSI binary file format*. Availability and permission to redistribute have not been established.
+
+The academic workflow requires `PIMSoftBinary.m`, `calcPerfusion.m` and `blockAverageDownscale.m`. The vendor package also includes `calcContrast.m` and the optional visualization GUI `PIMbinPSI.m` with `PIMbinPSI.fig`. Keep the authorized files in a local `LSCI/perimed/` directory, which is ignored by Git. Run setup with MATLAB Current Folder set to `LSCI/`, and verify the required functions using `which functionName -all`.
+
 ## MATLAB environment
 
 The manuscript reports MATLAB R2016b. This later repository snapshot uses features such as `xline`, `isfolder` and `imgaussfilt`; release compatibility has not been tested. Image Processing Toolbox and Statistics and Machine Learning Toolbox are used. Signal Processing Toolbox may be required by the missing filter.
