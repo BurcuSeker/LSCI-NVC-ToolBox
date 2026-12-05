@@ -2,12 +2,16 @@
 
 The preserved historical MATLAB workflow is not a self-contained, tested turnkey package. Read [DEPENDENCIES.md](DEPENDENCIES.md) first. Use working copies of your `.dat` files, in group subfolders under `data/`. The supplied results can be viewed without any raw recordings.
 
-## Start MATLAB at the project root
+## Obtain the external Perimed MATLAB package
+
+Contact [Perimed](https://www.perimed-instruments.com/) for the original MATLAB example package for PeriCam PSI PIMSoft binary recordings. It is not redistributed here. Create a local `LSCI/perimed/` folder and copy the authorized vendor files into it. At minimum, the workflow requires `PIMSoftBinary.m`, `calcPerfusion.m` and `blockAverageDownscale.m`. The other academic and external dependencies are listed in [DEPENDENCIES.md](DEPENDENCIES.md).
+
+## Start MATLAB in the LSCI folder
 
 The original setup uses `pwd`. MATLAB's `run` may temporarily switch to the script's folder, so the safest instructional approach for the archived numbered script is to open it and execute its sections with the Current Folder explicitly set to the project root, or evaluate its content from the root:
 
 ```matlab
-baseDir = pwd;  % confirm this is LSCI-NVC-ToolBox
+baseDir = pwd;  % confirm this is the LSCI/ directory
 assert(isfolder(fullfile(baseDir,'scripts')) && isfolder(fullfile(baseDir,'utils')));
 eval(fileread(fullfile(baseDir,'scripts','01_setup_project.m')));
 ```
