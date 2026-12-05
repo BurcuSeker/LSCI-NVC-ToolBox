@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this workflow, please cite the original scientific publication below."
+title: LSCI-NVC-ToolBox
+type: software
+repository-code: "https://github.com/BurcuSeker/LSCI-NVC-ToolBox"
+authors:
+  - family-names: Gesierich
+    given-names: Benno
+preferred-citation:
+  type: article
+  title: "Neurovascular Reactivity in the Aging Mouse Brain Assessed by Laser Speckle Contrast Imaging and 2-Photon Microscopy: Quantification by an Investigator-Independent Analysis Tool"
+  authors:
+    - {family-names: Seker, given-names: F. B.}
+    - {family-names: Fan, given-names: Z.}
+    - {family-names: Gesierich, given-names: B.}
+    - {family-names: Gaubert, given-names: M.}
+    - {family-names: Sienel, given-names: R. I.}
+    - {family-names: Plesnila, given-names: N.}
+  journal: Frontiers in Neurology
+  volume: 12
+  year: 2021
+  doi: 10.3389/fneur.2021.745770

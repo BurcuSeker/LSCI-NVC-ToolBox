@@ -1,37 +1,36 @@
 # Dependencies and verification status
 
-The MATLAB source files supplied with this repository are an archived workflow, not a fully self-contained installation. MATLAB and the external functions below must be available on the MATLAB path. The original implementation of missing scientific helpers should be recovered rather than substituted without validation.
+The fourteen preserved MATLAB files are byte-identical to the GitHub snapshot. They are a historical implementation, not a complete installation. Missing scientific functions must be recovered and verified rather than replaced speculatively.
 
 ## MATLAB environment
 
-The manuscript reports R2016b; the prior README reports R2023a. No release compatibility has been independently tested. The code includes `xline` and other features that may require later releases. Image Processing Toolbox (registration, ROI, resizing, Otsu thresholding) and Statistics and Machine Learning Toolbox (e.g. `tabulate`, `grp2idx`, `boxplot`) are used. Signal Processing Toolbox may be required by the unavailable filter implementation.
+The manuscript reports MATLAB R2016b. This later repository snapshot uses features such as `xline`, `isfolder` and `imgaussfilt`; release compatibility has not been tested. Image Processing Toolbox and Statistics and Machine Learning Toolbox are used. Signal Processing Toolbox may be required by the missing filter.
 
-## External and missing functions
-
-| Function | Role / source |
-|---|---|
-| `PIMSoftBinary`, `calcPerfusion` | Perimed/PIMsoft binary reader and perfusion reconstruction; original PIMSoftBinaryMatlab tools referenced in comments; distribution not verified |
-| `blockAverageDownscale` | Regional downsampling |
-| `remove_trend_using_filter` | Drift correction; 0.004 Hz cutoff reported in Methods, not verifiable from supplied code |
-| `smooth_moving_average`, `find_positive_vector_segments`, `average_epochs` | Temporal smoothing, epoch identification and means |
-| `compare_intervals` | Compare original and restricted stimulation intervals |
-| `grand_means`, `montage_3D_to_2D`, `plot_grand_means` | Group averaging and map display |
-| `draw_rectangles`, `axis_border` | Plot annotations and formatting |
-| `glob` | Recursive file discovery; implementation not supplied |
-| `export_fig` | External figure export utility; [project](https://github.com/altmany/export_fig) |
+| External or missing function | Role |
+| --- | --- |
+| `PIMSoftBinary`, `calcPerfusion`, `blockAverageDownscale` | Original Perimed PIMSoft binary MATLAB tools |
+| `glob` | Recursive file discovery |
+| `remove_trend_using_filter` | Drift correction (publication reports 0.004 Hz; original implementation not supplied) |
+| `smooth_moving_average`, `find_positive_vector_segments`, `average_epochs`, `compare_intervals` | Response detection and epoch handling |
+| `grand_means`, `montage_3D_to_2D`, `plot_grand_means` | Group map aggregation and display |
+| `draw_rectangles`, `axis_border` | Plot annotations and layout |
+| `export_fig` | External figure export ([upstream](https://github.com/altmany/export_fig)) |
 | `panel` | External figure layout utility; original comments mention panel 2.12 |
 
-Check availability using `which functionName -all` in MATLAB. Do not infer the filter, binary format or animal weighting from function names alone. No replacement implementations are included.
+Check via `which functionName -all` or use `tools/check_dependencies.m`. Recover compatible, authorized versions from the original developer or instrument vendor. No third-party reader or invented binary specification is included.
 
-## Static review findings
+## Known static-review findings (not fixed in this draft)
 
-- `clearvars -except` in scripts 02, 03 and 06 removes path variables needed later. Restore them from the project root without clearing other variables; see the run guide.
-- `03_define_ROI_prepare.m` calls `waitfor` on the empty handle returned in read-only mode; execution behavior needs checking.
-- `04_define_ROI_manually.m` rewrites Windows paths to `/Volumes/`; verify paths on your platform.
-- `05_average_epochs.m` builds the QC montage from the last `haT(end)` rather than an explicitly accumulated array of axes; check QC completeness. Random IDs are not seeded; preserve the generated mapping files.
-- `06_unblind_QC.m` joins QC columns that also exist in the original table; inspect resulting column names and confirm the intended exclusions are used.
-- `07_summarize_results.m` removes every row with a non-NaN `exclude` value (including zero), while step 05 excludes only `1`. It also applies epoch exclusions again, potentially duplicating earlier exclusions. Inspect actual QC tables and epoch indices before use.
-- The final summary calls `grand_means`; the precise treatment of repeated recordings per animal cannot be verified. The visible summary uses percentage-change maps and Gaussian smoothing (sigma 3 pixels). The supplied code does not establish a dedicated CO₂ workflow or all final figure statistics.
-- `analize_detect_perfusion.m` uses central regional signals, a five-sample smoothing call, Otsu thresholding and an additional fixed-frame baseline comparison. Final baseline windows are sampling-rate dependent. Detection is based on perfusion response, not recorded stimulus onset.
+- Step 01 uses `pwd`; numbered scripts clear workspace variables. Follow the run guide and restore paths before each script.
+- Step 02 duplicate detection uses filename alone. Keep unique names and verify Excel merges.
+- Step 03 waits on an empty handle in read-only mode; check MATLAB behavior. Step 04 includes platform-specific path conversion, and the ROI GUI has a suspect initial `D.roiSkull = hr.getPosition` assignment (the temporal rectangle rather than the ellipse). Verify coordinates are saved correctly.
+- Detection uses perfusion-response onset, Otsu threshold, a five-sample smoother and fixed frame offsets alongside seconds-based windows. Evaluate detection in nonresponders and adapt all fixed offsets before changing frame rate.
+- Step 05 randomization is not seeded; save its mapping. The QC overview is built from `haT(end)` after the last file, so review individual figures. The helper's artifact indexing and frame censoring need testing on representative raw recordings.
+- Step 06 may create duplicate exclusion columns on join. Step 07 rejects any non-NaN `exclude`, whereas step 05 excludes only `1`. Epoch exclusions can be applied at two stages. Confirm decisions and retained indices before use.
+- Step 07 uses placeholder group names, five-epoch cap and example coordinates; `ratioGrid` is computed but not saved. Missing group summary helpers prevent verification of weighting, mask application and final spatial display. Do not claim exact paper reproduction from raw data. The historical code does not establish a complete maximum-response/slope calculation.
+- No MATLAB runtime or original study DAT recordings were available for this build; no end-to-end execution was performed. The new descriptive CSV plotting example was prepared independently, not validated in MATLAB. Code hashes, data extraction and relative documentation links were checked in the build environment.
+- CO₂ (manual analysis) and two-photon analysis are intentionally excluded.
 
-These are review observations, not corrections to the original code. Full numerical reproduction has not been tested; Zenodo contents and MATLAB execution were not verified. Before public release, confirm permission to distribute collaborator-developed code; an MIT license file is included, subject to confirmation of redistribution rights.
+## Before public release
+
+Confirm collaborator code redistribution permission, compatible vendor reader availability, license and figure reuse rights. Review filenames shown in the archived signal montage and remove sensitive/internal identifiers. Resolve the known issues in a separate version-controlled change, not by silently modifying the historical code.

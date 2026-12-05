@@ -1,57 +1,45 @@
-# Investigator-independent analysis of cerebrovascular reactivity using LSCI
+# LSCI-NVC-ToolBox
 
-*MATLAB workflow for spatial and temporal quantification of cortical perfusion responses*
+**Investigator-independent analysis of neurovascular responses using laser speckle contrast imaging (LSCI)**
 
-This repository documents the laser speckle contrast imaging analysis methodology described by Seker et al. (2021). The method detects functional hyperemia from perfusion time series and quantifies the spatial distribution of baseline-relative perfusion changes. The example outputs use seven pseudonymized groups (A–G); no biological group interpretation is intended.
+A tutorial-oriented MATLAB workflow for processing PeriCam PSI recordings acquired with Perimed PIMSoft. Follow the historical analysis from binary export through region-of-interest (ROI) definition, perfusion-response detection, two-pass realignment, blinded quality control and spatial quantification. Original experimental outputs from the published aging study illustrate the individual processing steps.
 
-**Review draft:** the historical raw-processing workflow requires missing dependencies and has not been independently run end to end. The processed-data demonstration provides a separate starting point.
+![Aging study: individual and group-level response maps](results/aging_study/whisker_heatmaps_final.webp)
 
-## 1. Acquisition and response detection
+*Archived study output: rows show 6–8-week, 1-year and 2-year groups; rightmost column shows group means. The display is a processed image, not raw perfusion data. Color scale: 0–15%.*
 
-The historical example uses Perimed binary recordings at 4.4 Hz. After spatial and temporal ROI selection, central signals from a 4 × 4 grid are used for response detection with detrending, smoothing and Otsu thresholding. The workflow retains baseline (−40 to −10 s) and response (+10 to +30 s) windows relative to detected response onset. See the [run guide](HOW_TO_USE.md) and [dependencies](DEPENDENCIES.md).
+> **Local review draft.** All seven main scripts and seven MATLAB helpers are byte-identical to the existing repository snapshot. The raw-recording workflow still requires external functions and has not been run end to end. Review [dependencies and known limitations](DEPENDENCIES.md) before analysis or redistribution. The numerical plotting example is independent of the raw reader. This version covers whisker stimulation only; manual CO₂ analysis and two-photon microscopy are outside its scope.
 
-## 2. Spatial perfusion response maps
+## Start here
 
-Relative perfusion changes are expressed as `(Pstim / Pbaseline − 1) × 100`. The archived results contain 120 × 120 response maps.
-
-![Original high-resolution response maps](example_outputs/high_resolution.webp)
-
-*Original MATLAB montage. Rows from top to bottom correspond to Groups A–G; the rightmost column contains the supplied group summary maps. Color scale as supplied: 0–15.*
-
-![Original smoothed response maps with contours](example_outputs/contours.webp)
-
-*Original spatially smoothed and contoured output. The precise contour settings must be confirmed from the generating script.*
-
-## 3. Regional quantification
-
-The final 6 × 6 grid is distinct from the 4 × 4 grid used for response detection.
-
-<table><tr><td width="40%"><img src="example_outputs/grid6.png" alt="Original 6 by 6 ROI grid"></td><td width="60%"><img src="example_outputs/grid6_response.png" alt="Original regional response montage"></td></tr></table>
-
-*Original MATLAB grid and regional response maps. The grey corners in the grid illustration indicate masked regions; the deposited ROI table retains all supplied values.*
-
-## 4. Quantitative outputs
-
-![Regional perfusion response distributions](example_outputs/roi_distributions.png)
-
-*New display of the original exported measurements, using Groups A–G. This is not an original MATLAB plot or a new statistical comparison. No genotype or inherited stroke-time labels are displayed.*
-
-## Explore the analysis
-
-| Resource | Contents |
+| Tutorial chapter | MATLAB entry point |
 | --- | --- |
-| [Historical MATLAB workflow](HOW_TO_USE.md) | Raw-recording processing sequence |
-| [Main scripts](scripts/) | Seven original scripts |
-| [Helper functions](utils/) | Seven supplied helpers |
-| [Dependencies](DEPENDENCIES.md) | Missing functions and static review findings |
-| [Processed example data](example_data/README.md) | Relabeled ROI table, montage index and numeric response arrays |
-| [Plot ROI distributions](processed_demo/plot_roi_distributions.m) | Standalone MATLAB demonstration from CSV (Statistics Toolbox for boxplot) |
-| [Inspect response maps](processed_demo/inspect_maps.m) | Standalone MATLAB map visualization |
-| [Original example outputs](example_outputs/) | Supplied montages and grid; also the new relabeled distribution plot |
-| [Raw-data resource](data/README.md) | Four raw .dat recordings for testing the MATLAB workflow |
+| [01 · Acquisition and PIMSoft binary export](tutorial/01_PIMSoft_binary_export.md) | PIMSoft |
+| [02 · Project setup](tutorial/02_project_setup.md) | [01_setup_project.m](scripts/01_setup_project.m) |
+| [03 · Dataset identification](tutorial/03_dataset_identification.md) | [02_find_datasets.m](scripts/02_find_datasets.m) |
+| [04 · ROI preparation and definition](tutorial/04_roi_definition.md) | [03_define_ROI_prepare.m](scripts/03_define_ROI_prepare.m), [04_define_ROI_manually.m](scripts/04_define_ROI_manually.m) |
+| [05 · Response detection](tutorial/05_epoch_detection.md) | [analize_detect_perfusion.m](utils/analize_detect_perfusion.m) (called by step 04) |
+| [06 · Realignment and epoch averaging](tutorial/06_realignment_and_averaging.md) | [05_average_epochs.m](scripts/05_average_epochs.m) |
+| [07 · Blinded quality control and unblinding](tutorial/07_quality_control.md) | [06_unblind_QC.m](scripts/06_unblind_QC.m) |
+| [08 · Spatial response quantification and heat maps](tutorial/08_spatial_quantification.md) | [07_summarize_results.m](scripts/07_summarize_results.m) |
+| [09 · Application: neurovascular coupling in aging](tutorial/09_aging_study.md) | [plot_aging_results.m](results/aging_study/plot_aging_results.m) (new descriptive example) |
+
+## How to use this repository
+
+Open the root folder in MATLAB. Follow [HOW_TO_USE.md](HOW_TO_USE.md) and each chapter in order, reviewing intermediate outputs. The raw pipeline needs binary `.dat` recordings exported from PIMSoft and the external reader and processing dependencies. The `data/` folder is intentionally empty of actual DAT files. Use copies of recordings, not your original archive. To see the final example without DAT files, open [the aging study results](results/aging_study/README.md).
+
+## Repository structure
+
+- `scripts/` – original numbered MATLAB entry points
+- `utils/` – original supporting MATLAB functions
+- `tutorial/` – illustrated explanations, inputs, settings, outputs and QC
+- `example_outputs/` – original processing screenshots and age-study intermediate outputs
+- `results/aging_study/` – final map, reference figure, exact recovered point values and descriptive plotting script
+- `data/` – local input folder for user recordings (not a deposited raw dataset)
+- `tools/` – dependency checker and source hash verifier
 
 ## Citation and attribution
 
-Seker, F. B., Fan, Z., Gesierich, B., Gaubert, M., Sienel, R. I. & Plesnila, N. Neurovascular reactivity in the aging mouse brain assessed by laser speckle contrast imaging and 2-photon microscopy: quantification by an investigator-independent analysis tool. *Front. Neurol.* **12**, 745770 (2021). [DOI](https://doi.org/10.3389/fneur.2021.745770).
+Seker, F. B., Fan, Z., Gesierich, B., Gaubert, M., Sienel, R. I. & Plesnila, N. Neurovascular reactivity in the aging mouse brain assessed by laser speckle contrast imaging and 2-photon microscopy: quantification by an investigator-independent analysis tool. *Front. Neurol.* **12**, 745770 (2021). [DOI: 10.3389/fneur.2021.745770](https://doi.org/10.3389/fneur.2021.745770).
 
-The original MATLAB analysis tool was developed by Dr. Benno Gesierich. Confirm redistribution permissions and licensing before publication. No software license has been assigned in this review draft. Historical MATLAB files have been cleaned of internal path examples and identifying comments. Executable statements are unchanged.
+The original MATLAB analysis tool was developed by Dr. Benno Gesierich. The source snapshot is [commit 003fe62c5f94714148dcc835b4e02f5f8154c71a](https://github.com/BurcuSeker/LSCI-NVC-ToolBox/tree/003fe62c5f94714148dcc835b4e02f5f8154c71a). No executable changes were made to these fourteen files. See [source and image provenance](PROVENANCE.md). Confirm collaborator code redistribution permissions and image rights before public release; this local draft does not assign a new license.
