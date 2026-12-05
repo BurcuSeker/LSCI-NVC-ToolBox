@@ -16,4 +16,4 @@ The script recursively discovers `.dat` files using `glob`, records their contai
 | `exclude` | Recording exclusion field, initialized as NaN |
 | `excludeStimulation` | Stimulation exclusion field, initialized as NaN |
 
-**Output:** `data/subjects.xlsx`. Open this workbook and check each path, group, sampling rate and animal mapping. Filenames must be unique across groups, as the duplicate check uses filename alone. `glob` is not bundled; obtain its original implementation. Do not enter zero as a universal code for inclusion before resolving the exclusion convention in the final summary. Back up the workbook before rerunning.
+**Output:** `data/subjects.xlsx`. Open this workbook and check each path, group, sampling rate and animal mapping. Filenames must be unique across groups, as the duplicate check uses filename alone. `glob` is not bundled; the original function has been recovered locally but is awaiting redistribution clearance. See [dependencies](../DEPENDENCIES.md). Do not enter zero as a universal code for inclusion before resolving the exclusion convention in the final summary. Back up the workbook before rerunning.

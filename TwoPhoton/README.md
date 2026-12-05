@@ -2,13 +2,13 @@
 
 **Interactive MATLAB analysis of cerebral vessel diameter from in vivo two-photon microscopy time series**
 
-Developed by Malo Gaubert at the Institute for Stroke and Dementia Research (ISD), LMU University Hospital Munich, beginning in summer 2020. This tutorial organizes the supplied historical MATLAB implementation of vessel diameter and dilation detection and accompanies the neurovascular reactivity study by Seker et al. (2021). The companion [LSCI-NVC-ToolBox](https://github.com/BurcuSeker/LSCI-NVC-ToolBox) covers laser speckle contrast imaging.
+Developed by Malo Gaubert at the Institute for Stroke and Dementia Research (ISD), LMU University Hospital Munich, beginning in summer 2020. This tutorial organizes the supplied historical MATLAB implementation of vessel diameter and dilation detection and accompanies the neurovascular reactivity study by Seker et al. (2021). The companion [LSCI toolbox](../LSCI/README.md) covers laser speckle contrast imaging.
 
 ![Original two-photon image during baseline](examples/images/2ph_whisker_baseline.webp)
 
 *Supplied illustrative baseline image. The recording-to-publication correspondence has not been established for the example assets.*
 
-> **Local review version — not yet a validated public release.** Original code is preserved byte-for-byte; the exact published analysis revision has not been established. The historical implementation has known calibration, export and registration issues. Read [limitations](KNOWN_LIMITATIONS.md) before quantitative use. No new scientific plots or published-study numerical tables have been generated or included.
+> **Compatibility and scope:** The original code is preserved unchanged. Its exact correspondence to the published analysis version has not been established, and the current configuration has not been tested in MATLAB. Read the [known calibration, export and registration limitations](KNOWN_LIMITATIONS.md) before quantitative use.
 
 ## Analysis at a glance
 
@@ -21,6 +21,17 @@ Developed by Malo Gaubert at the Institute for Stroke and Dementia Research (ISD
 ![Original annotated GUI from Malo's manual](examples/images/original_gui_annotated.png)
 
 *Original GUI illustration from the developer's 2020–2021 manual, composited onto white for readability.*
+
+## Workflow overview
+
+```mermaid
+flowchart TD
+    A[LSM or TIFF time series] --> B[Image quality check and optional motion correction]
+    B --> C[Vessel segmentation]
+    C --> D[Interactive diameter measurement]
+    D --> E[Baseline and dilation detection]
+    E --> F[Diameter traces and Excel export]
+```
 
 ## Start here
 
@@ -36,13 +47,13 @@ Developed by Malo Gaubert at the Institute for Stroke and Dementia Research (ISD
 
 ## Quick start
 
-Read [HOW_TO_USE.md](HOW_TO_USE.md) and [DEPENDENCIES.md](DEPENDENCIES.md). Set the MATLAB Current Folder to the repository root and enter:
+Read [HOW_TO_USE.md](HOW_TO_USE.md) and [DEPENDENCIES.md](DEPENDENCIES.md). Download and extract the [repository ZIP](https://github.com/BurcuSeker/NVC-Analysis-ToolBox/archive/refs/heads/main.zip). Set the MATLAB Current Folder to the extracted `TwoPhoton/` directory and enter:
 
 ```matlab
 VesselDiameter
 ```
 
-Select a suitable LSM or TIFF recording. Choose **No coregistration** for a motion-stable or independently registered stack. Registration requires additional setup and the original installation paths are not portable. The historical GUI has not been tested in MATLAB during preparation of this tutorial.
+Select a suitable LSM or TIFF recording. Choose **No coregistration** for a motion-stable or independently registered stack. Registration requires additional setup and the original installation paths are not portable. The GUI has not been tested in the current repository configuration.
 
 ## Example recordings
 

@@ -8,7 +8,19 @@ A tutorial-oriented MATLAB workflow for processing PeriCam PSI recordings acquir
 
 *Archived study output: rows show 6–8-week, 1-year and 2-year groups; rightmost column shows group means. The display is a processed image, not raw perfusion data. Color scale: 0–15%.*
 
-> **Local review draft.** All seven main scripts and seven MATLAB helpers are byte-identical to the existing repository snapshot. The raw-recording workflow still requires external functions and has not been run end to end. Review [dependencies and known limitations](DEPENDENCIES.md) before analysis or redistribution. This version covers whisker stimulation only; manual CO₂ analysis and two-photon microscopy are outside its scope.
+> **Compatibility and scope:** This workflow covers whisker stimulation. The seven original main scripts and seven supporting functions are preserved unchanged. Additional dependencies are required and the current repository configuration has not been tested end to end in MATLAB. Read [software requirements and known limitations](DEPENDENCIES.md) before quantitative use. Manual CO₂ analysis is not included; see the [two-photon toolbox](../TwoPhoton/README.md) for vessel diameter analysis.
+
+## Analysis at a glance
+
+```mermaid
+flowchart TD
+    A[PIMSoft binary export] --> B[Perfusion calculation]
+    B --> C[ROI definition]
+    C --> D[Response detection]
+    D --> E[Realignment and epoch averaging]
+    E --> F[Blinded quality control and unblinding]
+    F --> G[Spatial response maps]
+```
 
 ## Start here
 
@@ -71,4 +83,4 @@ The four recordings are provided solely for demonstration and familiarization wi
 
 Seker, F. B., Fan, Z., Gesierich, B., Gaubert, M., Sienel, R. I. & Plesnila, N. Neurovascular reactivity in the aging mouse brain assessed by laser speckle contrast imaging and 2-photon microscopy: quantification by an investigator-independent analysis tool. *Front. Neurol.* **12**, 745770 (2021). [DOI: 10.3389/fneur.2021.745770](https://doi.org/10.3389/fneur.2021.745770).
 
-The original MATLAB analysis tool was developed by Dr. Benno Gesierich. The source snapshot is [commit 003fe62c5f94714148dcc835b4e02f5f8154c71a](https://github.com/BurcuSeker/LSCI-NVC-ToolBox/tree/003fe62c5f94714148dcc835b4e02f5f8154c71a). No executable changes were made to these fourteen files. See [source and image provenance](PROVENANCE.md). Confirm collaborator code redistribution permissions and image rights before public release; this local draft does not assign a new license.
+The original MATLAB analysis tool was developed by Dr. Benno Gesierich. The source snapshot is [commit 003fe62c5f94714148dcc835b4e02f5f8154c71a](https://github.com/BurcuSeker/LSCI-NVC-ToolBox/tree/003fe62c5f94714148dcc835b4e02f5f8154c71a). No executable changes were made to these fourteen files. See [source and image provenance](PROVENANCE.md). The scope of the existing license and remaining collaborator and image redistribution permissions require confirmation; no additional license is assigned by this documentation.

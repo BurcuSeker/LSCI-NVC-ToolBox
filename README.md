@@ -13,13 +13,22 @@ This repository brings together two MATLAB-based analysis workflows associated w
 
 ## Getting started
 
-Choose the imaging modality above and follow its README and run guide. Each workflow has its own MATLAB entry points, dependencies, tutorial and example outputs. Set the MATLAB Current Folder to the respective `LSCI/` or `TwoPhoton/` directory before running its analysis code.
+1. Download the [repository as a ZIP file](https://github.com/BurcuSeker/NVC-Analysis-ToolBox/archive/refs/heads/main.zip) and extract it. No Git knowledge is required.
+2. Choose the imaging modality below. Read its software requirements before running MATLAB.
+3. Download the corresponding demonstration recordings from Zenodo and place working copies in the modality's `data/` folder.
+4. In MATLAB, set the Current Folder to `LSCI/` or `TwoPhoton/` inside the extracted repository, not the top-level folder.
+5. Follow the run guide and illustrated tutorial. Inspect intermediate results and validate the measurements before analyzing your own recordings.
+
+| Workflow | Start here | Required software and dependencies | Current readiness |
+| --- | --- | --- | --- |
+| LSCI | [Run guide](LSCI/HOW_TO_USE.md) | [Dependencies](LSCI/DEPENDENCIES.md) | Requires the external Perimed MATLAB package and additional helper functions not yet distributed here |
+| Two-photon | [Run guide](TwoPhoton/HOW_TO_USE.md) | [Dependencies](TwoPhoton/DEPENDENCIES.md) | Main measurement code and core helpers included; runtime validation pending |
 
 The raw demonstration recordings are hosted separately on Zenodo. The four LSCI recordings were acquired independently of the published aging study. The two-photon recordings are supplied for familiarization with the analysis workflow; their relationship to the published cohort has not been established here. Neither demonstration dataset is presented as a means of reproducing the complete quantitative results of the paper.
 
 ## Scope and limitations
 
-This is an educational resource, not a new analysis of the published study. Original analysis code and archived example outputs are retained. The historical workflows have not been independently validated end to end in their current repository configuration. Consult the modality-specific documentation for dependencies, calibration requirements and known limitations before using the tools for quantitative research. The two-photon implementation and its redistribution permissions remain under review.
+This is an educational resource, not a new analysis of the published study. Original analysis code and archived example outputs are retained. The historical workflows have not been independently validated end to end in their current repository configuration. Consult the modality-specific documentation for dependencies, calibration requirements and known limitations before using the tools for quantitative research. The exact published software revisions, remaining redistribution permissions and compatibility with current MATLAB versions have not all been established.
 
 ## Citation
 

@@ -1,14 +1,18 @@
 # Run guide
 
-The preserved historical MATLAB workflow is not a self-contained, tested turnkey package. Read [DEPENDENCIES.md](DEPENDENCIES.md) first. Use working copies of your `.dat` files, in group subfolders under `data/`. The supplied results can be viewed without any raw recordings.
+The current MATLAB workflow requires external dependencies and has not been tested end to end in this repository configuration. Read [DEPENDENCIES.md](DEPENDENCIES.md) first. Use working copies of your `.dat` files, in group subfolders under `data/`. The supplied results can be viewed without any raw recordings.
 
-## Obtain the external Perimed MATLAB package
+## 1. Download and prepare the toolbox
+
+Download and extract the [repository ZIP](https://github.com/BurcuSeker/NVC-Analysis-ToolBox/archive/refs/heads/main.zip). Open the extracted `LSCI/` directory in MATLAB. Download the [demonstration recordings](https://doi.org/10.5281/zenodo.24832185) and place working copies in group-specific subfolders under `data/`. The recording filenames must be unique across groups.
+
+## 2. Obtain the external Perimed MATLAB package
 
 Contact [Perimed](https://www.perimed-instruments.com/) for the original MATLAB example package for PeriCam PSI PIMSoft binary recordings. It is not redistributed here. Create a local `LSCI/perimed/` folder and copy the authorized vendor files into it. At minimum, the workflow requires `PIMSoftBinary.m`, `calcPerfusion.m` and `blockAverageDownscale.m`. The other academic and external dependencies are listed in [DEPENDENCIES.md](DEPENDENCIES.md).
 
-## Start MATLAB in the LSCI folder
+## 3. Start MATLAB in the LSCI folder
 
-The original setup uses `pwd`. MATLAB's `run` may temporarily switch to the script's folder, so the safest instructional approach for the archived numbered script is to open it and execute its sections with the Current Folder explicitly set to the project root, or evaluate its content from the root:
+The original setup uses `pwd`. MATLAB's `run` may temporarily switch to the script's folder, so the safest instructional approach for the archived numbered script is to open it and execute its sections with the Current Folder explicitly set to the `LSCI/` directory, or evaluate its content from `LSCI/`:
 
 ```matlab
 baseDir = pwd;  % confirm this is the LSCI/ directory
@@ -16,7 +20,15 @@ assert(isfolder(fullfile(baseDir,'scripts')) && isfolder(fullfile(baseDir,'utils
 eval(fileread(fullfile(baseDir,'scripts','01_setup_project.m')));
 ```
 
-This evaluates trusted local code only. It clears the workspace as the original does. Add your authorized external tool folders to the path. Review the dependency checker in `tools/check_dependencies.m`.
+This evaluates trusted local code only. It clears the workspace as the original does. Add your authorized external tool folders to the path. Run the dependency checker before proceeding:
+
+```matlab
+check_dependencies
+```
+
+If required functions are reported missing, obtain compatible authorized copies before processing.
+
+## 4. Run the numbered analysis scripts
 
 Before each next script, restore the required variables because `clearvars -except` in the archived scripts can remove path variables. Do not rerun setup merely to restore paths; it clears the workspace.
 
