@@ -1,0 +1,9 @@
+# Source and image provenance
+
+- Main source and supporting MATLAB files are copied byte-for-byte from the supplied local uploads. Directory names are restored to match the original relative `addpath` calls. `tools/source_manifest.csv` lists SHA-256 checksums for supplied assets copied unchanged.
+- `lsmread/README.md` is the supplied `README(4).md`. It contains only the LSM reader description, not the vessel-analysis manual.
+- The six-page `Readme_VesselDiameter.docx` by Malo Gaubert (summer 2020 with updates 24 March, 6 April and 25 June 2021) is the source of the GUI instructions, method history and export descriptions. The original Word file remains in the private source archive. The annotated GUI illustration was extracted from its embedded image and composited onto white for readability. No measurement values were generated from it.
+- Original supplied WebP stills and AVI are copied unchanged. Their exact recording-to-animal and publication mapping is not established. Video playback speed must not be used as acquisition timing.
+- Raw LSM and TIFF stacks are separate from the code ZIP. The dataset DOI supplied by the depositor is [Zenodo demonstration dataset — DOI: 10.5281/zenodo.24875367](https://doi.org/10.5281/zenodo.24875367); public availability and exact deposited file contents have not been independently verified. All five locally supplied LSM headers were inspected; the source files were not reprocessed for new scientific results.
+- Original 2022 peak workbooks and `profile.txt` remain private because their sample mapping, units and analysis provenance have not been verified. No regenerated manuscript figures or numerical results are included.
+- New materials are Markdown explanations, a checksum manifest and documentation only. No MATLAB source changed; runtime validation remains outstanding.

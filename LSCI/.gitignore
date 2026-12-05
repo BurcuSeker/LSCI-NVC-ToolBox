@@ -1,0 +1,22 @@
+# Keep raw recordings and generated intermediates local.
+*.psf
+*.dat
+/data/*
+!/data/README.md
+/results/*
+!/results/aging_study/
+!/results/aging_study/**
+*.asv
+*.fig
+*.mat
+# Private source and metadata
+*.pzfx
+*.xlsx
+/private_archive/
+.DS_Store
+Thumbs.db
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj

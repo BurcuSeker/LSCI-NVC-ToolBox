@@ -1,57 +1,30 @@
-# LSCI-NVC-ToolBox
+# NVC-Analysis-ToolBox
 
-**Investigator-independent analysis of neurovascular responses using laser speckle contrast imaging (LSCI)**
+**Analysis tools for neurovascular reactivity using laser speckle contrast imaging and two-photon microscopy**
 
-A tutorial-oriented MATLAB workflow for processing PeriCam PSI recordings acquired with Perimed PIMSoft. Follow the historical analysis from binary export through region-of-interest (ROI) definition, perfusion-response detection, two-pass realignment, blinded quality control and spatial quantification. Original experimental outputs from the published aging study illustrate the individual processing steps.
+This repository brings together two MATLAB-based analysis workflows associated with our study of neurovascular reactivity in the aging mouse brain. The tutorials introduce the original analysis tools, their individual processing steps and representative experimental imaging outputs.
 
-![Aging study: individual and group-level response maps](results/aging_study/whisker_heatmaps_final.webp)
+## Analysis workflows
 
-*Archived study output: rows show 6–8-week, 1-year and 2-year groups; rightmost column shows group means. The display is a processed image, not raw perfusion data. Color scale: 0–15%.*
+| Imaging modality | Analysis | Original developer | Documentation | Demonstration data |
+| --- | --- | --- | --- | --- |
+| Laser speckle contrast imaging (LSCI) | Relative cerebral blood flow responses to whisker stimulation, response detection and spatial quantification | Benno Gesierich | [LSCI tutorial](LSCI/README.md) | [Zenodo](https://doi.org/10.5281/zenodo.24832185) |
+| In vivo two-photon microscopy | Cerebral vessel diameter dynamics, image segmentation and vascular response detection | Malo Gaubert | [Two-photon tutorial](TwoPhoton/README.md) | [Zenodo](https://doi.org/10.5281/zenodo.24875367) |
 
-> **Local review draft.** All seven main scripts and seven MATLAB helpers are byte-identical to the existing repository snapshot. The raw-recording workflow still requires external functions and has not been run end to end. Review [dependencies and known limitations](DEPENDENCIES.md) before analysis or redistribution. This version covers whisker stimulation only; manual CO₂ analysis and two-photon microscopy are outside its scope.
+## Getting started
 
-## Start here
+Choose the imaging modality above and follow its README and run guide. Each workflow has its own MATLAB entry points, dependencies, tutorial and example outputs. Set the MATLAB Current Folder to the respective `LSCI/` or `TwoPhoton/` directory before running its analysis code.
 
-| Tutorial chapter | MATLAB entry point |
-| --- | --- |
-| [01 · Acquisition and PIMSoft binary export](tutorial/01_PIMSoft_binary_export.md) | PIMSoft |
-| [02 · Project setup](tutorial/02_project_setup.md) | [01_setup_project.m](scripts/01_setup_project.m) |
-| [03 · Dataset identification](tutorial/03_dataset_identification.md) | [02_find_datasets.m](scripts/02_find_datasets.m) |
-| [04 · ROI preparation and definition](tutorial/04_roi_definition.md) | [03_define_ROI_prepare.m](scripts/03_define_ROI_prepare.m), [04_define_ROI_manually.m](scripts/04_define_ROI_manually.m) |
-| [05 · Response detection](tutorial/05_epoch_detection.md) | [analize_detect_perfusion.m](utils/analize_detect_perfusion.m) (called by step 04) |
-| [06 · Realignment and epoch averaging](tutorial/06_realignment_and_averaging.md) | [05_average_epochs.m](scripts/05_average_epochs.m) |
-| [07 · Blinded quality control and unblinding](tutorial/07_quality_control.md) | [06_unblind_QC.m](scripts/06_unblind_QC.m) |
-| [08 · Spatial response quantification and heat maps](tutorial/08_spatial_quantification.md) | [07_summarize_results.m](scripts/07_summarize_results.m) |
-| [09 · Application: neurovascular coupling in aging](tutorial/09_aging_study.md) | Archived heat maps and [published Figure 1](https://doi.org/10.3389/fneur.2021.745770) |
+The raw demonstration recordings are hosted separately on Zenodo. The four LSCI recordings were acquired independently of the published aging study. The two-photon recordings are supplied for familiarization with the analysis workflow; their relationship to the published cohort has not been established here. Neither demonstration dataset is presented as a means of reproducing the complete quantitative results of the paper.
 
-## How to use this repository
+## Scope and limitations
 
-Open the root folder in MATLAB. Follow [HOW_TO_USE.md](HOW_TO_USE.md) and each chapter in order, reviewing intermediate outputs. The raw pipeline needs binary `.dat` recordings exported from PIMSoft and the external reader and processing dependencies. The `data/` folder is intentionally empty of actual DAT files. Use copies of recordings, not your original archive. To see the final example without DAT files, open [the aging study results](results/aging_study/README.md).
+This is an educational resource, not a new analysis of the published study. Original analysis code and archived example outputs are retained. The historical workflows have not been independently validated end to end in their current repository configuration. Consult the modality-specific documentation for dependencies, calibration requirements and known limitations before using the tools for quantitative research. The two-photon implementation and its redistribution permissions remain under review.
 
-## Repository structure
+## Citation
 
-- `scripts/` – original numbered MATLAB entry points
-- `utils/` – original supporting MATLAB functions
-- `tutorial/` – illustrated explanations, inputs, settings, outputs and QC
-- `example_outputs/` – original processing screenshots and age-study intermediate outputs
-- `results/aging_study/` – original archived final-cohort heat map and link to the published study
-- `data/` – local input folder for user recordings (not a deposited raw dataset)
-- `tools/` – dependency checker and source hash verifier
+Seker, F. B., Fan, Z., Gesierich, B., Gaubert, M., Sienel, R. I. & Plesnila, N. (2021). Neurovascular Reactivity in the Aging Mouse Brain Assessed by Laser Speckle Contrast Imaging and 2-Photon Microscopy: Quantification by an Investigator-Independent Analysis Tool. *Frontiers in Neurology*, **12**, 745770. [https://doi.org/10.3389/fneur.2021.745770](https://doi.org/10.3389/fneur.2021.745770).
 
+## Attribution and licensing
 
-## Example raw data
-
-Four original laser speckle contrast imaging (LSCI) recordings in PIMSoft binary format (`.dat`) are available through Zenodo for exploring and testing the MATLAB analysis workflow.
-
-**Download the raw recordings:** [Zenodo data repository – DOI: 10.5281/zenodo.24832185](https://doi.org/10.5281/zenodo.24832185)
-
-After downloading, place the recordings in the `data/` directory, organized into group-specific subfolders, and follow the [step-by-step MATLAB workflow](HOW_TO_USE.md).
-
-The four recordings are provided solely for demonstration and familiarization with the MATLAB analysis workflow. They were acquired independently of the published aging study and do not correspond to the data presented in the publication.
-
-
-## Citation and attribution
-
-Seker, F. B., Fan, Z., Gesierich, B., Gaubert, M., Sienel, R. I. & Plesnila, N. Neurovascular reactivity in the aging mouse brain assessed by laser speckle contrast imaging and 2-photon microscopy: quantification by an investigator-independent analysis tool. *Front. Neurol.* **12**, 745770 (2021). [DOI: 10.3389/fneur.2021.745770](https://doi.org/10.3389/fneur.2021.745770).
-
-The original MATLAB analysis tool was developed by Dr. Benno Gesierich. The source snapshot is [commit 003fe62c5f94714148dcc835b4e02f5f8154c71a](https://github.com/BurcuSeker/LSCI-NVC-ToolBox/tree/003fe62c5f94714148dcc835b4e02f5f8154c71a). No executable changes were made to these fourteen files. See [source and image provenance](PROVENANCE.md). Confirm collaborator code redistribution permissions and image rights before public release; this local draft does not assign a new license.
+The original LSCI analysis tool was developed by Benno Gesierich and the two-photon vessel diameter analysis tool by Malo Gaubert at the Institute for Stroke and Dementia Research (ISD), LMU University Hospital, Munich, Germany. Consult the respective workflow documentation and license notices for third-party software attribution and applicable permissions. No new repository-wide software license is assigned by this README.

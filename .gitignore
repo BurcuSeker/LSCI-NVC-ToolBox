@@ -1,21 +1,39 @@
-# Keep raw recordings and generated intermediates local.
+# Raw microscopy recordings
 *.psf
 *.dat
-/data/*
-!/data/README.md
-/results/*
-!/results/aging_study/
-!/results/aging_study/**
+*.lsm
+*.tif
+*.tiff
+
+# LSCI input and output folders
+/LSCI/data/*
+!/LSCI/data/README.md
+/LSCI/results/*
+!/LSCI/results/aging_study/
+!/LSCI/results/aging_study/**
+
+# Two-photon input and output folders
+/TwoPhoton/data/*
+!/TwoPhoton/data/README.md
+/TwoPhoton/results/*
+!/TwoPhoton/results/README.md
+
+# MATLAB temporary files and intermediates
 *.asv
 *.fig
 *.mat
-# Private source and metadata
+
+# Private source data
 *.pzfx
 *.xlsx
-/private_archive/
+private_archive/
+
+# Operating system files
 .DS_Store
 Thumbs.db
-.Rproj.user
+
+# RStudio files
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata

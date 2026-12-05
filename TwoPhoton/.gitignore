@@ -1,0 +1,18 @@
+# Local and generated files
+/data/*
+!/data/README.md
+/results/*
+!/results/README.md
+*.lsm
+*.tif
+*.tiff
+extraction_vessel_diameter_*.xlsx
+information_peak_*.xlsx
+*.asv
+*.mat
+*.Rproj
+.Rproj.user/
+.Rhistory
+.RData
+.DS_Store
+Thumbs.db
