@@ -20,3 +20,6 @@ Thumbs.db
 .RData
 .Ruserdata
 *.Rproj
+
+# Perimed vendor MATLAB package: obtain directly from Perimed; keep local.
+/perimed/
