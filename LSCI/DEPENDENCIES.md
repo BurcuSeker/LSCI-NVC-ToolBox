@@ -2,7 +2,7 @@
 
 The fourteen preserved MATLAB files are byte-identical to the GitHub snapshot. They are a historical implementation, not a complete installation. Additional helper functions have been recovered locally but are not yet distributed pending permission and verification.
 
-## Perimed vendor dependency (not distributed)
+## Perimed dependency (not distributed)
 
 Request the original Perimed MATLAB example package (Version 1.0, © Perimed 2010) for PeriCam PSI PIMSoft binary recordings from [Perimed](https://www.perimed-instruments.com/). Ask also for the accompanying technical note, *PIMSoft PSI binary file format*. Availability and permission to redistribute have not been established.
 
