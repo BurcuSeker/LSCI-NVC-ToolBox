@@ -38,6 +38,18 @@ Open the root folder in MATLAB. Follow [HOW_TO_USE.md](HOW_TO_USE.md) and each c
 - `data/` – local input folder for user recordings (not a deposited raw dataset)
 - `tools/` – dependency checker and source hash verifier
 
+
+## Example raw data
+
+Four original laser speckle contrast imaging (LSCI) recordings in PIMSoft binary format (`.dat`) are available through Zenodo for exploring and testing the MATLAB analysis workflow.
+
+**Download the raw recordings:** [Zenodo data repository – DOI: 10.5281/zenodo.24832185](https://doi.org/10.5281/zenodo.24832185)
+
+After downloading, place the recordings in the `data/` directory, organized into group-specific subfolders, and follow the [step-by-step MATLAB workflow](HOW_TO_USE.md).
+
+These recordings constitute a demonstration dataset and are not the complete raw dataset underlying the published aging study.
+
+
 ## Citation and attribution
 
 Seker, F. B., Fan, Z., Gesierich, B., Gaubert, M., Sienel, R. I. & Plesnila, N. Neurovascular reactivity in the aging mouse brain assessed by laser speckle contrast imaging and 2-photon microscopy: quantification by an investigator-independent analysis tool. *Front. Neurol.* **12**, 745770 (2021). [DOI: 10.3389/fneur.2021.745770](https://doi.org/10.3389/fneur.2021.745770).
